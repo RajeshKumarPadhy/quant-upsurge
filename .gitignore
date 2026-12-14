@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- quant-upsurge: secrets and daily token, never commit
+config.yaml
+.kite_token.json
+# runtime output
+logs/
+state/
+trades-*.csv

@@ -1,0 +1,25 @@
+# Copy to config.yaml (which git ignores) and fill in.
+
+# paper = simulated fills at the last traded price (default).
+# live  = real orders. Also requires `python run.py run --live`. Both are needed.
+mode: paper
+
+kite:
+  api_key: ""          # or set KITE_API_KEY
+  api_secret: ""       # or set KITE_API_SECRET
+  redirect_port: 5000  # set your Kite Connect app's redirect URL to http://127.0.0.1:5000/
+  token_file: .kite_token.json
+
+product: MIS           # intraday
+max_daily_loss: 0      # rupees, all strategies together; 0 = no cap. When hit: close all, no new entries
+poll_seconds: 2        # how often open positions are checked for stop-loss / trailing SL
+candle_delay_seconds: 5
+strike_window: 25      # strikes either side of ATM searched for "premium near"
+
+# Per-strategy switch and size. lots x exchange lot size = quantity (NIFTY 65, SENSEX 20).
+strategies:
+  nf_ce_06: {enabled: true, lots: 8}
+  nf_ce_12: {enabled: true, lots: 8}
+  nf_ce_01: {enabled: true, lots: 8}
+  nf_pe_02: {enabled: true, lots: 8}
+  sx_ce_01: {enabled: true, lots: 8}
